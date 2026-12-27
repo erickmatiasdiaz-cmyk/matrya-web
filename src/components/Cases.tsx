@@ -1,130 +1,116 @@
-"use client";
-
-import Image from "next/image";
+import Link from "next/link";
 import SectionReveal from "@/components/SectionReveal";
+import ArrowIcon from "@/components/ArrowIcon";
+import ProjectGallery, { type ProjectGalleryImage } from "@/components/ProjectGallery";
 
-const cases = [
+type Project = {
+  title: string;
+  slug: string;
+  category: string;
+  type: string;
+  problem: string;
+  solution: string;
+  features: string[];
+  images: ProjectGalleryImage[];
+  logo?: string;
+  logoAlt?: string;
+  description: string;
+};
+
+const projects: Project[] = [
   {
-    title: "Centro Turistico Caviahue",
-    type: "Sistema de Reservas",
-    challenge: "Gestion manual de disponibilidad que consumia horas del equipo",
-    solution: "Automatizamos reservas y disponibilidad online",
-    result: "Reduccion del 80% en tiempo de gestion de reservas",
-    image: "/image/Caviahue.jpeg",
-    imageClassName: "object-[center_top]",
-    quote: "Ahora el equipo se enfoca en atender mejor al huesped, no en coordinar disponibilidad.",
+    title: "VeciPOS",
+    slug: "vecipos",
+    category: "Sistema de gestión",
+    type: "POS + ERP para comercios de barrio",
+    problem: "Un comercio necesita mantener coordinadas sus ventas, existencias y tareas diarias.",
+    solution: "Reunir el punto de venta y la gestión del negocio en una misma plataforma.",
+    features: ["Punto de venta", "Control de inventario", "Operación diaria"],
+    images: [{ src: "/image/vecipos-dashboard.png", alt: "Panel ilustrativo de gestión de VeciPOS", note: "Vista ilustrativa" }],
+    logo: "/image/vecipos.png",
+    logoAlt: "Logo de VeciPOS",
+    description: "Una plataforma operativa para centralizar ventas, inventario y la gestión diaria de pequeños comercios.",
   },
   {
-    title: "Movimiento de tierra El Puente",
-    type: "Landing de Servicios",
-    challenge: "Cotizaciones dispersas por WhatsApp sin seguimiento",
-    solution: "Landing con cotizacion directa y contacto por WhatsApp",
-    result: "Cotizaciones automatizadas con respuesta inmediata",
-    image: "/image/elpuente.jpeg",
-    imageClassName: "object-[center_22%]",
-    quote: "Los clientes ahora entienden el servicio y cotizan en el momento, sin ida y vuelta.",
+    title: "Deaquí",
+    slug: "deaqui",
+    category: "Turismo digital",
+    type: "Plataforma turística para la cordillera",
+    problem: "La información de destinos, rutas y prestadores turísticos suele estar dispersa.",
+    solution: "Conectar la oferta local en una experiencia digital que ayude a descubrir y planificar recorridos.",
+    features: ["Destinos", "Rutas y experiencias", "Prestadores locales"],
+    images: [
+      { src: "/image/deaqui-dashboard.png", alt: "Panel ilustrativo de la plataforma Deaquí", note: "Vista ilustrativa" },
+      { src: "/image/deaqui-valle.jpg", alt: "Paisaje de valle cordillerano", note: "Imagen de contexto ilustrativa" },
+    ],
+    logo: "/image/deaqui-logo.png",
+    logoAlt: "Logo de Deaquí",
+    description: "Una experiencia para descubrir destinos, planificar recorridos y conectar la oferta turística del territorio.",
   },
   {
-    title: "Hospedaje Santa Barbara",
-    type: "Landing Turistica",
-    challenge: "Dependencia total de plataformas de terceros para reservas",
-    solution: "Captacion directa con landing orientada a conversion",
-    result: "Canal propio de reservas sin comisiones de terceros",
-    image: "/image/hospedaje-sb.jpeg",
-    imageClassName: "object-[center_top]",
-    quote: "Pasamos de depender de plataformas a recibir reservas directas de nuestros clientes.",
+    title: "Agenda Clínica",
+    slug: "agenda-clinica",
+    category: "Salud digital",
+    type: "Agenda + ficha clínica electrónica",
+    problem: "La atención clínica requiere coordinar agenda, recepción, pagos y registro del paciente.",
+    solution: "Integrar las etapas de atención en una herramienta de gestión para el equipo de la clínica.",
+    features: ["Agenda y recepción", "Ficha clínica", "Pagos y atención"],
+    images: [
+      { src: "/image/agenda-dashboard.png", alt: "Panel ilustrativo de Agenda Clínica", note: "Vista ilustrativa" },
+      { src: "/image/agenda-clinica.jpg", alt: "Profesionales de salud en una clínica", note: "Imagen de contexto ilustrativa" },
+    ],
+    description: "Un sistema integral para coordinar agenda, recepción, atención profesional, pagos y fichas clínicas.",
   },
 ];
 
 export default function Cases() {
+  const [featured, ...secondary] = projects;
+
   return (
-    <section id="casos" className="bg-[#05080f] px-6 py-32">
-      <div className="mx-auto max-w-7xl">
+    <section id="proyectos" className="agency-section projects-premium" aria-labelledby="projects-title">
+      <div className="agency-container">
         <SectionReveal>
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-emerald-300">
-              Casos de exito
-            </span>
-            <h2 className="mt-8 text-3xl font-bold leading-tight tracking-tight text-white md:text-5xl">
-              Problemas reales.
-              <span className="mt-4 block shimmer-text">
-                Soluciones que funcionan.
-              </span>
-            </h2>
-            <p className="mt-6 text-lg leading-relaxed text-white/60">
-              Cada proyecto nace de un dolor concreto del negocio. Aqui ves como lo resolvimos
-              y el impacto que genero en la operacion diaria de cada empresa.
-            </p>
+          <div className="section-heading">
+            <div><span className="agency-eyebrow">03 / Portafolio</span><h2 id="projects-title">Proyectos que<br /><em>resuelven de verdad.</em></h2></div>
+            <p>Soluciones digitales creadas alrededor de los desafíos reales de cada negocio. Tecnología útil, diseñada para el trabajo de todos los días.</p>
           </div>
         </SectionReveal>
 
-        <div className="mt-20 grid gap-10 md:grid-cols-3">
-          {cases.map((item, index) => (
-            <SectionReveal key={item.title} delay={index * 150}>
-              <article
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-black/30 transition-all duration-500 hover:-translate-y-1 hover:border-emerald-400/40 hover:shadow-[0_0_40px_rgba(0,240,181,0.15)] focus-within:border-emerald-400/40"
-                tabIndex={0}
-              >
-                <div className="relative aspect-[4/5] overflow-hidden bg-[#09111c]">
-                  <Image
-                    src={item.image}
-                    alt={`Captura de pantalla del proyecto ${item.title}`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.imageClassName}`}
-                    loading={index === 0 ? "eager" : "lazy"}
-                  />
+        <div className="project-portfolio">
+          <SectionReveal>
+            <article className="project-featured">
+              <ProjectGallery title={featured.title} category={featured.category} index={0} logo={featured.logo} logoAlt={featured.logoAlt} images={featured.images} />
+              <div className="project-copy project-copy-featured">
+                <span className="agency-eyebrow">{featured.type}</span>
+                <h3>{featured.title}</h3>
+                <p className="project-description">{featured.description}</p>
+                <div className="project-story"><p><strong>El desafío</strong>{featured.problem}</p><p><strong>La solución</strong>{featured.solution}</p></div>
+                <div className="project-tags">{featured.features.map(feature => <span key={feature}>{feature}</span>)}</div>
+                  <Link className="agency-link" href={`/?referencia=${featured.slug}#contacto`}>Quiero una solución similar <ArrowIcon /></Link>
+              </div>
+            </article>
+          </SectionReveal>
 
-                  <div
-                    className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
-                    aria-hidden="true"
-                  />
-
-                  {/* Badge de resultado */}
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-3 backdrop-blur-sm">
-                      <p className="text-xs font-semibold text-emerald-300">
-                        {item.result}
-                      </p>
+          <div className="project-secondary-grid">
+            {secondary.map((project, offset) => {
+              const index = offset + 1;
+              return (
+                <SectionReveal key={project.title} delay={index * 90}>
+                  <article className="project-secondary">
+                    <ProjectGallery title={project.title} category={project.category} index={index} logo={project.logo} logoAlt={project.logoAlt} images={project.images} />
+                    <div className="project-copy">
+                      <span className="agency-eyebrow">{project.type}</span>
+                      <h3>{project.title}</h3>
+                      <p className="project-description">{project.description}</p>
+                      <div className="project-story"><p><strong>El desafío</strong>{project.problem}</p><p><strong>La solución</strong>{project.solution}</p></div>
+                      <div className="project-tags">{project.features.map(feature => <span key={feature}>{feature}</span>)}</div>
+                      <Link className="agency-link" href={`/?referencia=${project.slug}#contacto`}>Quiero una solución similar <ArrowIcon /></Link>
                     </div>
-                  </div>
-                </div>
-
-                <div className="flex flex-1 flex-col p-6">
-                  <span className="text-xs font-medium tracking-wide text-emerald-400">
-                    {item.type}
-                  </span>
-
-                  <h3 className="mt-2 text-lg font-semibold text-white">
-                    {item.title}
-                  </h3>
-
-                  {/* Challenge / Solution */}
-                  <div className="mt-4 space-y-3">
-                    <div>
-                      <span className="text-xs font-semibold uppercase tracking-wider text-white/30">Desafio</span>
-                      <p className="mt-1 text-sm leading-relaxed text-white/55">
-                        {item.challenge}
-                      </p>
-                    </div>
-                    <div>
-                      <span className="text-xs font-semibold uppercase tracking-wider text-white/30">Solucion</span>
-                      <p className="mt-1 text-sm leading-relaxed text-white/55">
-                        {item.solution}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Quote */}
-                  <blockquote className="mt-5 border-t border-white/8 pt-4">
-                    <p className="text-sm italic leading-relaxed text-white/40">
-                      &ldquo;{item.quote}&rdquo;
-                    </p>
-                  </blockquote>
-                </div>
-              </article>
-            </SectionReveal>
-          ))}
+                  </article>
+                </SectionReveal>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

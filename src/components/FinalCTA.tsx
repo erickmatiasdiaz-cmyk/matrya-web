@@ -20,14 +20,12 @@ export default function FinalCTA({ onOpen }: Props) {
 
       <div className="relative mx-auto max-w-5xl">
         <div className="text-center">
-          {/* Badge de urgencia */}
+          {/* Badge de urgencia y exclusividad */}
           <SectionReveal>
             <div className="mb-8 flex items-center justify-center gap-2">
-              <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/20 bg-amber-400/10 px-4 py-1.5 text-xs font-medium text-amber-300">
-                <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
-                </svg>
-                Cada dia sin estructura digital cuesta oportunidades
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-300">
+                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                Admisión Exclusiva: Solo 1 Cliente Nuevo al Mes
               </span>
             </div>
           </SectionReveal>
@@ -35,9 +33,9 @@ export default function FinalCTA({ onOpen }: Props) {
           {/* Headline principal */}
           <SectionReveal delay={100}>
             <h2 className="text-3xl font-bold leading-tight tracking-tight text-white md:text-5xl lg:text-6xl">
-              Tu competencia ya esta invirtiendo en digital.
+              ¿Está su organización lista para la
               <span className="mt-4 block bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
-                &iquest;Vas a seguir mirando?
+                autonomía operativa agéntica?
               </span>
             </h2>
           </SectionReveal>
@@ -45,8 +43,7 @@ export default function FinalCTA({ onOpen }: Props) {
           {/* Subheadline */}
           <SectionReveal delay={200}>
             <p className="mx-auto mt-8 max-w-3xl text-lg leading-relaxed text-white/60 md:text-xl">
-              Cada semana que pasa sin un sistema digital claro, <strong className="text-white/80">pierdes clientes que van a la competencia</strong>.
-              Agendar un diagnostico no te cuesta nada. No hacerlo, si te puede costar.
+              El momento de desacoplar su facturación del headcount no es el próximo año; es ahora. Agende una <strong className="text-white">sesión de descubrimiento técnico</strong> para mapear su primer flujo de trabajo en n8n y proyectar su impacto medible en el margen EBITDA.
             </p>
           </SectionReveal>
 
@@ -56,14 +53,14 @@ export default function FinalCTA({ onOpen }: Props) {
               <button
                 onClick={onOpen}
                 className="group relative w-full overflow-hidden rounded-xl bg-emerald-400 px-10 py-5 text-lg font-bold text-black shadow-[0_0_40px_rgba(0,240,181,0.2)] transition-all duration-300 hover:scale-105 hover:bg-emerald-300 hover:shadow-[0_0_60px_rgba(0,240,181,0.3)] sm:w-auto focus:outline-none focus:ring-2 focus:ring-emerald-400/50 focus:ring-offset-2 focus:ring-offset-[#060b14]"
-                aria-label="Agendar diagnostico estrategico gratuito ahora"
+                aria-label="Agendar sesion de descubrimiento tecnico ahora"
               >
-                <span className="relative z-10">Agendar Diagnostico Gratuito Ahora</span>
+                <span className="relative z-10">Agendar Descubrimiento Técnico</span>
                 <span className="pointer-events-none absolute inset-0 rounded-xl bg-white opacity-0 transition-opacity duration-300 group-hover:opacity-20" />
               </button>
 
               <a
-                href="https://wa.me/56984795290?text=Hola%2C%20quiero%20conversar%20sobre%20un%20proyecto%20digital"
+                href="https://wa.me/56984795290?text=Hola%2C%20deseo%20agendar%20una%20sesion%20de%20descubrimiento%20tecnico%20para%20automatizacion%20con%20IA"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-8 py-5 text-sm font-medium text-white/70 transition-all duration-300 hover:border-white/20 hover:bg-white/10 hover:text-white sm:w-auto"
@@ -71,7 +68,7 @@ export default function FinalCTA({ onOpen }: Props) {
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M19.05 4.94A9.87 9.87 0 0 0 12 2a9.94 9.94 0 0 0-8.67 14.8L2 22l5.38-1.3A9.94 9.94 0 0 0 12 22a10 10 0 0 0 7.05-17.06Zm-7.05 15.37a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.2.77.86-3.12-.2-.32A8.27 8.27 0 1 1 12 20.31Zm4.53-6.2c-.25-.13-1.47-.73-1.7-.82-.23-.08-.4-.12-.56.13-.17.25-.65.82-.8.99-.15.17-.3.19-.56.06-.25-.12-1.07-.39-2.03-1.26-.75-.66-1.26-1.48-1.41-1.73-.15-.25-.02-.39.11-.52.12-.12.25-.3.37-.45.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.41-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.24 3.75.59.25 1.05.4 1.41.51.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.19.21-.59.21-1.1.15-1.19-.07-.1-.23-.15-.48-.28Z" />
                 </svg>
-                O escribenos directo por WhatsApp
+                Canal Directo de Ingeniería por WhatsApp
               </a>
             </div>
           </SectionReveal>

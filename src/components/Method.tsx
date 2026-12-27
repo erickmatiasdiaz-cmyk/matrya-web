@@ -2,58 +2,65 @@ import SectionReveal from "@/components/SectionReveal";
 
 const pillars = [
   {
-    title: "Diagnostico estrategico",
-    text: "Leemos la operacion completa para detectar fricciones, cuellos de botella y oportunidades reales de mejora.",
+    phase: "Fase 01",
+    title: "Auditoría y Diagnóstico de Procesos",
+    text: "Mapeo exhaustivo de flujos operativos actuales para identificar con exactitud dónde el error humano o la latencia de datos están destruyendo margen EBITDA.",
   },
   {
-    title: "Arquitectura digital",
-    text: "Definimos una estructura clara para conectar procesos, datos, equipos y herramientas sin improvisacion.",
+    phase: "Fase 02",
+    title: "Diseño de Arquitectura y Stack",
+    text: "Selección de infraestructura dedicada (Azure OpenAI, n8n, Pinecone/pgvector) y definición de contratos de API para integración con ERPs (SAP, Odoo, M365).",
   },
   {
-    title: "Implementacion inteligente",
-    text: "Construimos soluciones enfocadas en ventas, eficiencia y control operativo, no solo presencia visual.",
+    phase: "Fase 03",
+    title: "Desarrollo e Implementación Agéntica",
+    text: "Construcción de agentes autónomos y pipelines event-driven con lógica de reintentos, manejo de excepciones y validación estricta de esquemas JSON.",
   },
   {
-    title: "Optimizacion continua",
-    text: "Medimos comportamiento, ajustamos flujos y reforzamos el sistema para acompanar el crecimiento.",
+    phase: "Fase 04",
+    title: "Human-in-the-Loop (HITL)",
+    text: "Fase de supervisión técnica controlada para validar resultados y ajustar pesos de los modelos, garantizando una precisión superior al 95% antes de la autonomía total.",
+  },
+  {
+    phase: "Fase 05",
+    title: "Hiperoptimización (Retainers)",
+    text: "Monitoreo continuo de latencia, mantenimiento de flujos en n8n y actualización periódica de bases vectoriales ante cambios en datos o APIs externas.",
   },
 ];
 
 const signals = [
-  "Procesos fragmentados entre areas",
-  "Demasiadas tareas manuales",
-  "Crecimiento sin eficiencia operativa",
-  "Herramientas sueltas sin sistema",
+  "Silos de datos incomunicados entre áreas críticas",
+  "Latencia excesiva en respuestas y cotizaciones",
+  "Costes prohibitivos de entrada de datos manual",
+  "Riesgo de quiebre de RPA ante datos no estructurados",
 ];
 
 export default function Method() {
   return (
-    <section id="framework" className="bg-[#0b0f17] px-6 py-32">
+    <section id="metodologia" className="bg-[#0b0f17] px-6 py-32 border-b border-white/5">
       <div className="mx-auto max-w-7xl">
         <div className="grid items-start gap-14 lg:grid-cols-[1.05fr_1.4fr]">
           <SectionReveal direction="right">
             <div className="lg:sticky lg:top-32">
               <span className="inline-flex rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-emerald-300">
-                Framework Matrya
+                Metodología de Ingeniería
               </span>
 
               <h2 className="mt-8 text-3xl font-semibold leading-tight text-white md:text-5xl">
-                Un solo enfoque para convertir desorden operativo en
+                &ldquo;No Automatices el Caos&rdquo;.
                 <span className="mt-4 block shimmer-text">
-                  estructura digital escalable.
+                  Cinco fases hacia la autonomía operativa.
                 </span>
               </h2>
 
               <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/60">
-                No partimos por tecnologia. Partimos por entender como funciona tu
-                empresa, donde se pierde energia y que sistema necesita para vender
-                mejor, operar con mas control y crecer sin friccion.
+                Automatizar un proceso ineficiente solo acelera el desastre operativo. Nuestra metodología asegura que la tecnología sea un <strong className="text-white/80">multiplicador de orden y EBITDA</strong>, no de desorden sistémico.
               </p>
 
               <SectionReveal delay={300}>
                 <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-sm">
                   <p className="text-sm font-semibold uppercase tracking-[0.25em] text-white/40">
-                    Senales frecuentes
+                    Fricciones que eliminamos
                   </p>
 
                   <div className="mt-6 space-y-4">
@@ -80,8 +87,8 @@ export default function Method() {
                   tabIndex={0}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold tracking-[0.3em] text-emerald-300/80">
-                      0{index + 1}
+                    <span className="text-xs font-mono font-bold tracking-widest text-emerald-300">
+                      {pillar.phase}
                     </span>
                     <span className="h-px w-16 bg-gradient-to-r from-emerald-400/60 to-transparent" />
                   </div>

@@ -2,34 +2,38 @@ import SectionReveal from "@/components/SectionReveal";
 
 const metrics = [
   {
-    value: "3+",
-    label: "Anos de experiencia",
-    description: "Transformando pymes en Chile",
+    value: "54%",
+    label: "Adopción en Líderes Globales",
+    description: "Priorizan la IA para reducir costes operativos (Datos Gartner)",
+  },
+  {
+    value: "4-8 sem",
+    label: "Tiempo a ROI Medible",
+    description: "Retorno tras el despliegue del primer flujo crítico",
+  },
+  {
+    value: "> 95%",
+    label: "Precisión Garantizada (HITL)",
+    description: "Supervisión Human-in-the-Loop en tareas clave",
   },
   {
     value: "100%",
-    label: "Proyectos a medida",
-    description: "Sin plantillas genericas",
-  },
-  {
-    value: "24-48h",
-    label: "Tiempo de respuesta",
-    description: "Contacto rapido y directo",
-  },
-  {
-    value: "360°",
-    label: "Enfoque integral",
-    description: "Diagnostico, construccion y optimizacion",
+    label: "Soberanía & RAG Privado",
+    description: "Cero entrenamiento en modelos públicos; llaves en su control",
   },
 ];
 
-const industries = [
-  "Turismo y Hoteleria",
-  "Servicios Profesionales",
-  "Construccion",
-  "Salud y Bienestar",
-  "Comercio",
-  "Educacion",
+const technologies = [
+  "n8n (Orquestación Event-Driven)",
+  "SAP ERP Integration",
+  "Odoo ERP",
+  "Microsoft 365 / Azure",
+  "CrewAI & LangGraph",
+  "RAG Privado (Pinecone / Qdrant)",
+  "pgvector / PostgreSQL",
+  "Azure OpenAI Dedicated",
+  "Modelos Claude 3.5 & GPT-4o",
+  "FastAPI / Python Microservices",
 ];
 
 export default function TrustMetrics() {
@@ -39,7 +43,7 @@ export default function TrustMetrics() {
         <SectionReveal>
           <div className="text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/35">
-              Por que empresas nos eligen
+              Validación de Mercado & Métricas de Ingeniería
             </p>
           </div>
         </SectionReveal>
@@ -66,19 +70,19 @@ export default function TrustMetrics() {
         {/* Linea divisora */}
         <div className="mx-auto my-12 h-px w-3/4 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
-        {/* Industrias */}
+        {/* Stack Tecnologico */}
         <SectionReveal delay={400}>
           <div className="text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/35">
-              Industrias que atendemos
+              Infraestructura, Frameworks Agénticos y Conexión ERP
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              {industries.map((industry) => (
+              {technologies.map((tech) => (
                 <span
-                  key={industry}
-                  className="rounded-full border border-white/8 bg-white/[0.03] px-4 py-2 text-xs font-medium text-white/50 transition-colors duration-300 hover:border-emerald-400/20 hover:bg-emerald-400/5 hover:text-emerald-300/70"
+                  key={tech}
+                  className="rounded-full border border-white/8 bg-white/[0.03] px-4 py-2 text-xs font-medium text-white/60 transition-colors duration-300 hover:border-emerald-400/30 hover:bg-emerald-400/10 hover:text-emerald-300"
                 >
-                  {industry}
+                  {tech}
                 </span>
               ))}
             </div>

@@ -2,24 +2,24 @@ import SectionReveal from "@/components/SectionReveal";
 
 const outcomes = [
   {
-    eyebrow: "Operacion",
-    title: "Menos coordinacion manual, mas capacidad para ejecutar.",
-    text: "Cuando formularios, reservas, seguimientos y tareas repetitivas dejan de depender de mensajes dispersos, el equipo recupera tiempo para vender y atender mejor.",
+    eyebrow: "Conversión Superior",
+    title: "Sitios que cautivan y convierten el tráfico en prospectos reales.",
+    text: "Diseño visual de autor, tiempos de carga instantáneos y llamados a la acción estratégicos que multiplican la tasa de contacto y reducen el costo por lead.",
   },
   {
-    eyebrow: "Control",
-    title: "Informacion mas ordenada para decidir con mas claridad.",
-    text: "Un sistema bien planteado conecta datos, contactos y procesos. Eso reduce la improvisacion y mejora la velocidad para responder al negocio.",
+    eyebrow: "Atención Inmediata 24/7",
+    title: "Respuestas en menos de 2 segundos para no perder ni una venta.",
+    text: "Nuestros agentes de Inteligencia Artificial atienden de día y de noche, respondiendo con precisión y guiando al prospecto hacia la reunión o compra.",
   },
   {
-    eyebrow: "Escala",
-    title: "Crecimiento sostenido sin multiplicar friccion interna.",
-    text: "La estructura digital correcta permite absorber mas demanda sin aumentar al mismo ritmo el caos operativo o la dependencia de personas clave.",
+    eyebrow: "Eficiencia Operativa",
+    title: "Cientos de horas al mes liberadas de tareas repetitivas.",
+    text: "Automatizamos la calificación de leads, cotizaciones iniciales y agendamiento para que tu equipo se enfoque en negociar y cerrar clientes.",
   },
   {
-    eyebrow: "Marca",
-    title: "Una presencia digital que transmite solidez y criterio.",
-    text: "No se trata solo de verse bien. Se trata de que el cliente perciba una empresa seria, clara y preparada para responder de forma profesional.",
+    eyebrow: "Autoridad de Marca",
+    title: "Una presencia digital que te posiciona por encima de tu sector.",
+    text: "No compitas por precio. Una plataforma web de clase mundial y atención con IA proyectan solidez, confianza y vanguardia tecnológica indiscutible.",
   },
 ];
 
@@ -31,19 +31,18 @@ export default function Impact() {
           <SectionReveal direction="right">
             <div>
               <span className="inline-flex rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-emerald-300">
-                Impacto
+                Retorno de Inversión
               </span>
 
               <h2 className="mt-8 text-3xl font-semibold leading-tight text-white md:text-5xl">
-                El valor no esta en tener mas herramientas.
+                El diseño vende.
                 <span className="mt-4 block shimmer-text">
-                  Esta en operar mejor con ellas.
+                  La Inteligencia Artificial escala.
                 </span>
               </h2>
 
               <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/60">
-                Una estructura digital bien diseñada mejora la experiencia del cliente,
-                ordena la operacion y da mas capacidad para crecer con criterio.
+                La combinación de una presencia web de alto impacto y automatizaciones con IA transforma cómo tus clientes perciben tu empresa y multiplica tu capacidad comercial.
               </p>
             </div>
           </SectionReveal>

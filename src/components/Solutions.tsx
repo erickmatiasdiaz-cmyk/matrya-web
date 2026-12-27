@@ -2,58 +2,58 @@ import SectionReveal from "@/components/SectionReveal";
 
 const solutions = [
   {
-    label: "Captacion digital",
+    label: "Diseño & Desarrollo Web",
     icon: (
       <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
       </svg>
     ),
-    pain: "Tu sitio recibe visitas pero no contactos.",
-    title: "Sitios que convierten visitas en clientes reales.",
-    text: "No basta con que te vean. Diseñamos cada pagina para que el visitante entienda que ofreces, confie en tu empresa y de el siguiente paso: llame, escriba o reserve.",
+    pain: "Tu sitio actual no proyecta el valor real de tu empresa ni convierte visitas en ventas.",
+    title: "Sitios web de alta gama que posicionan tu marca y multiplican clientes.",
+    text: "Diseñamos interfaces exclusivas, ultra-rápidas y optimizadas para SEO y conversión. Desarrolladas con Next.js y React para asegurar tiempos de carga menores a 1 segundo y máxima credibilidad.",
     items: [
-      "Mensaje comercial claro y orientado a accion",
-      "Llamados a la accion estrategicos",
-      "Formularios y WhatsApp integrados",
-      "Lista para campañas y trafico organico",
+      "Diseño visual de autor a medida (sin plantillas genéricas)",
+      "Velocidad extrema y puntuación 99+ en Google PageSpeed",
+      "Arquitectura persuasiva orientada a la venta y captación",
+      "Optimización SEO técnico y adaptabilidad móvil absoluta",
     ],
-    idealFor: "Ideal si tu empresa ya vende por recomendacion pero necesita convertir mejor su trafico digital.",
+    idealFor: "Ideal para empresas y profesionales que buscan proyectar una imagen premium y captar prospectos calificados.",
   },
   {
-    label: "Operacion comercial",
+    label: "Inteligencia Artificial Comercial",
     icon: (
       <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
       </svg>
     ),
-    pain: "Coordinar reservas y pedidos es un caos manual.",
-    title: "Reservas, pedidos y solicitudes en un solo lugar.",
-    text: "Creamos sistemas donde disponibilidad, formularios, pagos o derivaciones dejan de depender de WhatsApps perdidos y pasan a un flujo ordenado que funciona solo.",
+    pain: "Pierdes ventas por no responder al instante fuera de horario laboral.",
+    title: "Agentes de IA que atienden, califican y agendan en Web y WhatsApp.",
+    text: "Entrenamos asistentes inteligentes personalizados con toda la información de tus servicios, precios y políticas. Atienden con lenguaje natural en segundos y agendan reuniones directamente en tu calendario comercial.",
     items: [
-      "Sistema adaptado a tu proceso real",
-      "Validaciones y disponibilidad automatica",
-      "Notificaciones y recordatorios clave",
-      "Panel para administrar con control",
+      "Integración nativa en WhatsApp Business y Sitio Web",
+      "Entrenamiento con la documentación y ofertas de tu negocio",
+      "Calificación automática de presupuesto e interés del lead",
+      "Agendamiento directo sincronizado con Google Calendar",
     ],
-    idealFor: "Pensado para turismo, servicios con agenda y negocios que hoy pierden tiempo coordinando a mano.",
+    idealFor: "Pensado para empresas que reciben consultas frecuentes y necesitan captar y cerrar clientes sin demoras 24/7.",
   },
   {
-    label: "Eficiencia interna",
+    label: "Automatización & Procesos IA",
     icon: (
       <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
       </svg>
     ),
-    pain: "Tu equipo pierde horas en tareas que deberian ser automaticas.",
-    title: "Automatizaciones que eliminan trabajo repetitivo.",
-    text: "Conectamos las herramientas que ya usas, eliminamos tareas que consumen tiempo y dejamos trazabilidad para que tu equipo opere con mas control y menos friccion.",
+    pain: "Tu equipo pierde horas redactando cotizaciones y pasando datos a mano.",
+    title: "Automatizaciones con IA que eliminan el trabajo operativo repetitivo.",
+    text: "Conectamos tu presencia web con modelos de IA y herramientas como n8n/Make para generar cotizaciones al instante, clasificar leads y enviar seguimientos automáticos sin intervención manual.",
     items: [
-      "Integracion de herramientas existentes",
-      "Eliminacion de tareas manuales clave",
-      "Flujos automaticos con seguimiento",
-      "Reportes y visibilidad del proceso",
+      "Cotizadores y generadores de propuestas con IA en tiempo real",
+      "Sincronización automática con tu CRM (HubSpot, Notion, Sheets)",
+      "Clasificación inteligente y scoring de clientes potenciales",
+      "Flujos de seguimiento y reactivación sin esfuerzo del equipo",
     ],
-    idealFor: "Funciona cuando el negocio crece pero la operacion se vuelve lenta o dependiente de personas clave.",
+    idealFor: "Para empresas en crecimiento que necesitan aumentar su volumen de ventas sin multiplicar sus costos de personal.",
   },
 ];
 
@@ -64,16 +64,15 @@ export default function Solutions() {
         <SectionReveal>
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-flex rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-emerald-300">
-              Soluciones
+              Nuestros Servicios
             </span>
 
             <h2 className="mt-8 text-3xl font-bold leading-tight tracking-tight text-white md:text-5xl">
-              Cada solucion digital nace de un problema real de negocio.
+              Diseño de clase mundial potenciado con la potencia de la IA.
             </h2>
 
             <p className="mt-6 text-lg leading-relaxed text-white/60">
-              No vendemos tecnologia por vender. Construimos <strong className="text-white/80">activos digitales</strong> que resuelven dolores concretos:
-              captar mas, operar mejor y crecer sin que todo se vuelva caos.
+              No creamos webs estáticas ni vendemos tecnología sin sentido. Construimos <strong className="text-white/80">activos digitales de alto rendimiento</strong> que atraen visitas, capturan prospectos y automatizan tus ventas las 24 horas del día.
             </p>
           </div>
         </SectionReveal>

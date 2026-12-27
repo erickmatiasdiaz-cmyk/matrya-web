@@ -1,44 +1,44 @@
-"use client";
-
-import { useState } from "react";
-
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import TrustMetrics from "@/components/TrustMetrics";
-import Problem from "@/components/Problem";
-import Method from "@/components/Method";
-import Impact from "@/components/Impact";
-import FinalCTA from "@/components/FinalCTA";
-import Footer from "@/components/Footer";
-import DiagnosisModal from "@/components/DiagnosisModal";
-import Solutions from "@/components/Solutions";
+import ServicesSection from "@/components/ServicesSection";
+import AutomationDemo from "@/components/AutomationDemo";
 import Cases from "@/components/Cases";
-import Pricing from "@/components/Pricing";
-import WhatsappFloat from "@/components/WhatsappFloat";
+import TimeSavingsCalculator from "@/components/TimeSavingsCalculator";
+import ProcessSection from "@/components/ProcessSection";
+import NosotrosSection from "@/components/NosotrosSection";
+import FaqSection from "@/components/FaqSection";
+import ContactSection from "@/components/ContactSection";
+import Footer from "@/components/Footer";
 
-export default function Home() {
-  const [isOpen, setIsOpen] = useState(false);
+function firstParam(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] ?? "" : value ?? "";
+}
 
-  const openModal = () => setIsOpen(true);
-  const closeModal = () => setIsOpen(false);
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const initialInterest = firstParam(params.interes);
+  const initialProjectReference = firstParam(params.referencia);
+  const contactKey = `${initialInterest}|${initialProjectReference}`;
 
   return (
-    <main className="overflow-x-hidden bg-[#05080f] text-white">
-      <Navbar openModal={openModal} />
-      <Hero openModal={openModal} />
-      <TrustMetrics />
-
-      <Solutions />
-      <Problem />
-      <Cases />
-      <Method />
-      <Impact />
-      <Pricing />
-      <FinalCTA onOpen={openModal} />
+    <>
+      <Navbar />
+      <main id="contenido" tabIndex={-1} className="min-h-screen pt-20 sm:pt-24 overflow-x-clip bg-white text-slate-900">
+        <Hero />
+        <ServicesSection />
+        <AutomationDemo />
+        <Cases />
+        <TimeSavingsCalculator />
+        <ProcessSection />
+        <NosotrosSection />
+        <FaqSection />
+        <ContactSection key={contactKey} initialInterest={initialInterest} initialProjectReference={initialProjectReference} />
+      </main>
       <Footer />
-
-      <DiagnosisModal isOpen={isOpen} onClose={closeModal} />
-      <WhatsappFloat />
-    </main>
+    </>
   );
 }

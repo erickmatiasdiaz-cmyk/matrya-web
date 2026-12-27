@@ -1,146 +1,138 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import ArrowIcon from "./ArrowIcon";
 
-interface Props {
-  openModal: () => void;
-}
+const heroCards = [
+  {
+    id: "entender",
+    number: "01",
+    phase: "ENTENDER",
+    label: "ESTRATEGIA",
+    eyebrow: "MATRYA / ESTRATEGIA",
+    title: "Una idea.",
+    emphasis: "Un punto de partida.",
+    footer: "ESTRATEGIA",
+    caption: "Entender antes de construir.",
+  },
+  {
+    id: "disenar",
+    number: "02",
+    phase: "DISEÑAR",
+    label: "DISEÑO",
+    eyebrow: "MATRYA / DISEÑO",
+    title: "Una forma.",
+    emphasis: "Todo empieza a encajar.",
+    footer: "DISEÑO",
+    caption: "Dar forma a lo esencial.",
+  },
+  {
+    id: "construir",
+    number: "03",
+    phase: "CONSTRUIR",
+    label: "DESARROLLO",
+    eyebrow: "MATRYA / DESARROLLO",
+    title: "Una solución.",
+    emphasis: "Lista para avanzar.",
+    footer: "DISEÑO + TECNOLOGÍA",
+    caption: "De la visión a lo tangible.",
+  },
+] as const;
 
-export default function Hero({ openModal }: Props) {
-  const heroRef = useRef<HTMLElement | null>(null);
-  const mouseGlowRef = useRef<HTMLDivElement | null>(null);
-  const [isLoaded, setIsLoaded] = useState(false);
+export default function Hero() {
+  const [activeCard, setActiveCard] = useState(0);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
 
-  // Usar useEffect solo para setup, setState en callback
   useEffect(() => {
-    // Request animation frame para evitar parpadeo inicial
-    const raf = requestAnimationFrame(() => setIsLoaded(true));
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
-  useEffect(() => {
-    const hero = heroRef.current;
-    const mouseGlow = mouseGlowRef.current;
-
-    if (!hero || !mouseGlow) return;
-
-    const handlePointerMove = (event: PointerEvent) => {
-      const rect = hero.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
-      const offsetX = (x / rect.width - 0.5) * 28;
-      const offsetY = (y / rect.height - 0.5) * 28;
-
-      hero.style.setProperty("--parallax-x", `${offsetX}px`);
-      hero.style.setProperty("--parallax-y", `${offsetY}px`);
-      mouseGlow.style.left = `${x - 220}px`;
-      mouseGlow.style.top = `${y - 220}px`;
-      mouseGlow.style.opacity = "1";
+    if (isPaused) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = false;
+    let intervalId: number | undefined;
+    const updatePlayback = () => {
+      window.clearInterval(intervalId);
+      if (inView && !motion.matches && !document.hidden) {
+        intervalId = window.setInterval(() => setIsTransitioning(true), 4000);
+      }
     };
-
-    const handlePointerLeave = () => {
-      hero.style.setProperty("--parallax-x", "0px");
-      hero.style.setProperty("--parallax-y", "0px");
-      mouseGlow.style.opacity = "0";
-    };
-
-    hero.addEventListener("pointermove", handlePointerMove);
-    hero.addEventListener("pointerleave", handlePointerLeave);
-
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updatePlayback();
+    });
+    if (heroRef.current) observer.observe(heroRef.current);
+    motion.addEventListener("change", updatePlayback);
+    document.addEventListener("visibilitychange", updatePlayback);
     return () => {
-      hero.removeEventListener("pointermove", handlePointerMove);
-      hero.removeEventListener("pointerleave", handlePointerLeave);
+      window.clearInterval(intervalId);
+      observer.disconnect();
+      motion.removeEventListener("change", updatePlayback);
+      document.removeEventListener("visibilitychange", updatePlayback);
     };
-  }, []);
+  }, [isPaused]);
+
+  function finishTransition() {
+    setActiveCard((current) => (current + 1) % heroCards.length);
+    setIsTransitioning(false);
+  }
+
+  const currentCard = heroCards[activeCard];
 
   return (
-    <section
-      ref={heroRef}
-      id="hero"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 text-center"
-      role="banner"
-      aria-label="Presentacion principal de MATRYA"
-    >
-      <div className="absolute inset-0 bg-gradient-to-b from-[#061018] via-[#05080f] to-[#05080f]" />
-      <div className="hero-aurora" aria-hidden="true" />
-      <div className="network-lines" aria-hidden="true" />
-      <div className="hero-glow glow-pulse" aria-hidden="true" />
-      <div
-        ref={mouseGlowRef}
-        className="hero-mouse-glow"
-        aria-hidden="true"
-      />
+    <section ref={heroRef} id="hero" className="agency-hero" aria-labelledby="hero-title">
+      <div className="agency-container">
+        <div className="hero-topline"><span><i /> Agencia de diseño y tecnología</span><span>Ideas con dirección. Tecnología con propósito.</span></div>
+        <div className="hero-layout">
+          <div className="hero-copy">
+            <h1 id="hero-title">Tu negocio.<br />Menos tareas.<br /><em>Más tiempo.</em></h1>
+            <p>Diseñamos páginas web, sistemas y automatizaciones para que tu negocio trabaje con menos tareas manuales y más claridad.</p>
+            <div className="hero-actions"><Link className="agency-button agency-button-light" href="/?interes=automatizacion#contacto">Quiero automatizar una tarea <ArrowIcon /></Link><a className="agency-link light-link" href="#proyectos">Ver proyectos <ArrowIcon direction="down" /></a></div>
+          </div>
+          <div className="hero-art">
+            <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
+            <span className="art-cross cross-one">+</span><span className="art-cross cross-two">+</span>
+            <div className="art-label label-top"><span className="art-dot" /> {currentCard.label}</div>
+            <div role="img" aria-label={`MATRYA: ${currentCard.label.toLowerCase()}. ${currentCard.title} ${currentCard.emphasis}`} className={`hero-deck${isTransitioning ? " hero-deck-dealing" : ""}`}>
+            {heroCards.map((card, index) => {
+              const position = (index - activeCard + heroCards.length) % heroCards.length;
+              const cardClass = position === 0 ? "sheet-front" : position === 1 ? "sheet-middle" : "sheet-back";
+              const transitionClass = isTransitioning
+                ? position === 0
+                  ? "sheet-leaving"
+                  : "sheet-advancing"
+                : "";
 
-      <div className="particles pointer-events-none absolute inset-0" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
-
-      <div
-        className={`hero-container relative z-10 mx-auto max-w-4xl transition-all duration-1000 ease-out ${
-          isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        }`}
-      >
-        {/* Badge de credibilidad */}
-        <div className="mb-8 flex items-center justify-center gap-2">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-1.5 text-xs font-medium text-emerald-300">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-            </span>
-            Consultora de Transformacion Digital
-          </span>
+              return (
+                <div
+                  className={`art-sheet sheet-card sheet-${card.id} ${cardClass} ${transitionClass}`}
+                  key={card.id}
+                  aria-hidden={position !== 0}
+                  onAnimationEnd={(event) => {
+                    if (event.target === event.currentTarget && event.animationName === "sheet-front-to-back") {
+                      finishTransition();
+                    }
+                  }}
+                >
+                  <div className="sheet-card-content">
+                    <div className="sheet-heading"><span>{card.number} / {card.phase}</span><ArrowIcon /></div>
+                    <Image src="/matrya-icon.png" width={160} height={105} sizes="160px" alt="" className="art-logo" priority={index === 0} />
+                    <p>{card.title}<br /><strong>{card.emphasis}</strong></p>
+                    <div className="sheet-foot"><span>{card.footer}</span><span className="sheet-signal"><i /><i /><i /></span></div>
+                  </div>
+                </div>
+              );
+            })}
+            </div>
+            <div className="art-label label-bottom"><span>{currentCard.number} / {currentCard.phase}</span><span className="art-arrow"><ArrowIcon /></span></div>
+            <span className="art-caption">{currentCard.caption}</span>
+            <button type="button" className="hero-motion-toggle" aria-pressed={isPaused} onClick={() => setIsPaused((paused) => !paused)}>
+              {isPaused ? "Reanudar tarjetas" : "Pausar tarjetas"}
+            </button>
+          </div>
         </div>
-
-        <h1 className="hero-title text-4xl font-bold leading-tight tracking-tight md:text-6xl lg:text-7xl">
-          Tu empresa merece vender mas.
-          <br />
-          <span className="hero-gradient inline-block">
-            Nosotros construimos el sistema.
-          </span>
-        </h1>
-
-        <p className="hero-sub mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-white/60 md:text-xl">
-          Diseñamos la <strong className="text-white/80">arquitectura digital</strong> que conecta tu propuesta de valor con clientes reales:
-          sitios que convierten visitas en contactos, reservas que se gestionan solas
-          y automatizaciones que eliminan el trabajo manual repetitivo.
-        </p>
-
-        {/* CTAs duales: primario + secundario */}
-        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <button
-            onClick={openModal}
-            className="hero-button w-full sm:w-auto focus:outline-none focus:ring-2 focus:ring-emerald-400/50 focus:ring-offset-2 focus:ring-offset-[#05080f]"
-            aria-label="Solicitar diagnostico estrategico gratuito"
-          >
-            Solicitar Diagnostico Gratuito
-          </button>
-          <a
-            href="#casos"
-            onClick={(e) => {
-              e.preventDefault();
-              const target = document.querySelector("#casos");
-              if (target) {
-                const top = target.getBoundingClientRect().top + window.scrollY - 80;
-                window.scrollTo({ top, behavior: "smooth" });
-              }
-            }}
-            className="group inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-8 py-3.5 text-sm font-medium text-white/70 transition-all duration-300 hover:border-white/20 hover:bg-white/10 hover:text-white"
-          >
-            Ver casos de exito
-            <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
-            </svg>
-          </a>
-        </div>
-
-        {/* Micro-copy de confianza debajo del CTA */}
-        <p className="mt-8 text-center text-xs text-white/35">
-          Diagnostico sin costo · Respuesta en 24-48h · 100% confidencial
-        </p>
+        <div className="hero-bottom"><span>DISEÑO WEB / SISTEMAS / AUTOMATIZACIÓN</span><a href="#servicios">Encuentra una solución para tu negocio <ArrowIcon direction="down" /></a></div>
       </div>
     </section>
   );
